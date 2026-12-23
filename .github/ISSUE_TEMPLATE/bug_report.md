@@ -15,7 +15,7 @@ labels: bug
 **Environment**
 - Terraform version (`terraform version`):
 - FMC version:
-- Lab (dCloud / CML / own):
+- Lab type (CML, virtual lab, test appliance):
 
 **Output**
 Remove passwords, tokens, IP addresses, hostnames and IDs before posting.

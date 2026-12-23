@@ -3,7 +3,7 @@
 Guidance for AI coding assistants working in this repository.
 
 ## What this repo is
-Terraform configuration that manages Cisco Secure Firewall Management Center (FMC) objects with the `CiscoDevNet/fmc` provider (v2), for the dCloud "Secure Firewall Automation" lab (Lab 2, Part 2).
+Terraform configuration that manages Cisco Secure Firewall Management Center (FMC) objects with the `CiscoDevNet/fmc` provider (v2), with a step-by-step lab guide (Part 2 of a Python / Terraform / Ansible series).
 
 ## Layout
 - `terraform/versions.tf` – Terraform and provider version constraints.

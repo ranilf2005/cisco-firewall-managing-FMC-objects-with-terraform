@@ -1,10 +1,12 @@
 # Lab Guide — Managing FMC Objects with Terraform
 
-Lab 2 · Part 2 of the Cisco dCloud **Secure Firewall Automation** lab. The published version with screenshots is at <https://ranilf2005.github.io/dcloud_automation/lab2-terraform/>.
+Part 2 of a three-part series. Everything you need is in this repository: the configuration in [`terraform/`](../terraform) and the variables template [`terraform/terraform.tfvars.example`](../terraform/terraform.tfvars.example).
 
 **Time:** about 45 minutes · **Level:** beginner, no previous Terraform experience needed
 
 In Part 1 you wrote step-by-step scripts (*how* to create each object). Here you **describe the end result** (*what* should exist) and Terraform works out the steps. You will build the objects for a simple web application, **update** one, **detect and fix drift**, **scale out** with a loop, and **clean everything up**.
+
+> **Use a lab FMC.** You provide your own FMC address and credentials — nothing is pre-filled.
 
 | Part | Tool | Style |
 |------|------|-------|
@@ -41,9 +43,14 @@ Terraform is an *Infrastructure as Code* tool. You describe objects in `*.tf` fi
 
 ## Before you start
 
-You need the Part 1 environment: the **Ubuntu 26.04 (Code Server & GitLab)** workstation at `198.18.1.18` and **FMC 7.6** at `198.18.1.10`. Credentials are in your dCloud session details and the published lab guide (not stored here).
+| Item | Notes |
+|------|-------|
+| A lab **FMC** (7.x) | Any lab: Cisco Modeling Labs, a virtual lab, or a test appliance |
+| An FMC **API user** | A dedicated account allowed to create and delete objects |
+| **Terraform** 1.6+ | <https://developer.hashicorp.com/terraform/install> |
+| HTTPS access | From your workstation to FMC, and to the Terraform Registry for `terraform init` |
 
-Optional connectivity check with the Part 1 Python inventory: look for `Authenticated to FMC` and `Inventory export complete`.
+Have these values ready — **they are not in this repository**: your FMC address (`https://<your-fmc-address>`), API username and password.
 
 > **Do I need to deploy?** No. These objects are not used by any access rule, so they do not change traffic on the FTD.
 
@@ -69,15 +76,23 @@ terraform/
 ## Step 1 — Prepare your variables
 
 ```bash
-cd terraform        # in dCloud: cd ~/secure-firewall-automation-starter/terraform
+git clone https://github.com/ranilf2005/cisco-firewall-managing-FMC-objects-with-terraform.git
+cd cisco-firewall-managing-FMC-objects-with-terraform/terraform
 cp terraform.tfvars.example terraform.tfvars
 ```
 
-Edit `terraform.tfvars`: set `fmc_url = "https://198.18.1.10"`, the username, **replace `changeme` with the real password**, keep `fmc_insecure = true` (lab self-signed certificate), and choose a unique `name_prefix` (for example your initials, `TF_JD`).
+Edit `terraform.tfvars` and **replace every `<...>` placeholder** with your own values:
 
-> If you leave `changeme`, `terraform plan` fails with **`authentication failed, status code: 401`**.
+| Variable | Set it to |
+|----------|-----------|
+| `fmc_url` | `https://<your-fmc-address>` |
+| `fmc_username` / `fmc_password` | Your FMC API user |
+| `fmc_insecure` | `false`; set `true` only if your **lab** FMC uses a self-signed certificate |
+| `name_prefix` | Something unique, for example your initials (`TF_JD`) |
+
+> If a placeholder is left in place, `terraform plan` stops with a message telling you which variable to set.
 >
-> Prefer not to write the password to a file? `export TF_VAR_fmc_password='...'` and remove the line from `terraform.tfvars`.
+> Prefer not to write the password to a file? Remove that line and `export TF_VAR_fmc_password='...'`.
 
 **Why a `name_prefix`?** FMC object names must be unique. A personal prefix keeps every student's objects separate on a shared FMC — the **same code** produces **isolated** environments by changing one variable.
 
@@ -92,7 +107,7 @@ terraform validate   # checks syntax and attribute names, no FMC contact
 
 Expected: `Terraform has been successfully initialized!` and `Success! The configuration is valid.`
 
-> Red squiggles in code-server ("Unexpected attribute", "No declaration found") are editor hints only. If `terraform validate` succeeds, the configuration is correct.
+> Red squiggles in your editor ("Unexpected attribute", "No declaration found") are editor hints only. If `terraform validate` succeeds, the configuration is correct.
 
 ---
 
@@ -227,10 +242,11 @@ terraform providers schema -json | jq '.provider_schemas[].resource_schemas | ke
 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
-| `authentication failed, status code: 401` | Password still `changeme`, or wrong URL | Fix `terraform.tfvars` |
-| `fmc_url must start with https://` | URL typo | Use `https://198.18.1.10` |
+| `authentication failed, status code: 401` | Wrong URL, username or password | Fix `terraform.tfvars` |
+| `Set fmc_... (replace the <...> placeholder)` | A placeholder was left in `terraform.tfvars` | Replace it with your value |
+| `fmc_url must be your FMC address starting with https://` | URL typo or placeholder left in place | Use `https://<your-fmc-address>` |
 | x509 / certificate error | Lab FMC uses a self-signed certificate | `fmc_insecure = true` (lab only) |
-| `Failed to query available provider packages` | No internet access to the registry | In dCloud the provider is pre-installed; run `terraform init` inside `terraform/` |
+| `Failed to query available provider packages` | No internet access to the registry | Allow HTTPS to registry.terraform.io, or use a provider mirror |
 | Duplicate name / object already exists | Another object uses that name | Change `name_prefix` |
 | `Error: No configuration files` | Wrong folder | `cd terraform` |
 | Objects not visible in FMC | Paged list | Use **Filter** with your prefix |

@@ -1,16 +1,18 @@
-# Copy to terraform.tfvars and fill in your values:
+# Copy to terraform.tfvars and replace every <...> placeholder with your own values:
 #   cp terraform.tfvars.example terraform.tfvars
-# terraform.tfvars contains your password - it is git-ignored, never commit it.
-# Alternative: export TF_VAR_fmc_password=... instead of writing it to a file.
+# terraform.tfvars is git-ignored - never commit it.
+# Prefer not to store the password in a file? Remove that line and run:
+#   export TF_VAR_fmc_password='<your-fmc-api-password>'
 
-fmc_url      = "https://198.18.1.10"
-fmc_username = "admin"
-fmc_password = "changeme" # replace with the real password
+fmc_url      = "https://<your-fmc-address>"
+fmc_username = "<your-fmc-api-username>"
+fmc_password = "<your-fmc-api-password>"
 
-# dCloud / lab FMC uses a self-signed certificate. Keep false for real FMCs.
-fmc_insecure = true
+# Certificate checks stay on (false). Set true ONLY for a lab FMC with a
+# self-signed certificate.
+fmc_insecure = false
 
-# Use your initials so your objects don't clash with other students, e.g. "TF_JD"
+# Use your initials so your objects don't clash with other users, e.g. "TF_JD"
 name_prefix = "TF_LAB"
 
 # Task 5: uncomment to add more web servers

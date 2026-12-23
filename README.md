@@ -6,7 +6,7 @@
 [![CiscoDevNet/fmc](https://img.shields.io/badge/provider-CiscoDevNet%2Ffmc%20v2-049fd9?logo=cisco)](https://registry.terraform.io/providers/CiscoDevNet/fmc/latest)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
 
-Terraform configuration that manages **Cisco Secure Firewall Management Center (FMC)** objects with the official **`CiscoDevNet/fmc`** provider. You describe the objects for a simple web application, then create, update, detect drift, scale out with `for_each` and destroy them. This is the code for **Lab 2 · Part 2** of the [Secure Firewall Automation dCloud lab](https://ranilf2005.github.io/dcloud_automation/lab2-terraform/); it matches the `terraform/` folder of the dCloud starter kit (`~/secure-firewall-automation-starter/terraform`).
+Terraform configuration that manages **Cisco Secure Firewall Management Center (FMC)** objects with the official **`CiscoDevNet/fmc`** provider. You describe the objects for a simple web application, then create, update, detect drift, scale out with `for_each` and destroy them. Everything you need is in this repository: the configuration in [`terraform/`](./terraform), an example variables file and a step-by-step [lab guide](./docs/lab-guide.md). This is **Part 2** of a three-part series ([Python](https://github.com/ranilf2005/cisco-firewall-automation-with-python), Terraform, [Ansible](https://github.com/ranilf2005/cisco-firewall-ansible-automation-with-FMC)).
 
 > [!WARNING]
 > **Lab and learning use only.** Run this against a lab FMC. Review every `terraform plan` before you apply, and follow your change-control process.
@@ -19,7 +19,7 @@ flowchart LR
   fmc -. "refresh: read current values" .-> tf
 ```
 
-**Status:** `1.1.0` · Beta · for labs, demos and workshops — not production. Built for FMC 7.6 in the Cisco dCloud lab with provider `CiscoDevNet/fmc` v2.8.
+**Status:** `1.2.0` · Beta · for labs, demos and workshops — not production. Tested with FMC 7.6 and provider `CiscoDevNet/fmc` v2.8.
 
 ## Use Case
 
@@ -56,7 +56,7 @@ flowchart LR
 
 | Requirement | Notes |
 |---|---|
-| Cisco Secure Firewall Management Center | 7.x with REST API enabled (dCloud lab: FMC 7.6) |
+| Cisco Secure Firewall Management Center | 7.x with REST API enabled (tested with 7.6) |
 | FMC API user | Dedicated account with rights to create and delete objects |
 | Terraform | 1.6 or later (or OpenTofu) |
 | Network access | HTTPS to FMC; HTTPS to the Terraform Registry for `terraform init` |
@@ -135,7 +135,7 @@ tflint --init && tflint
 .github/                  CI workflow and issue templates
 LICENSES/                 License texts (REUSE/SPDX)
 docs/
-  lab-guide.md            Step-by-step lab (dCloud)
+  lab-guide.md            Step-by-step lab
   REFERENCES.md           Cisco and provider documentation
   images/                 Screenshots for the guide
 terraform/
@@ -153,7 +153,6 @@ LICENSE, NOTICE, SECURITY.md
 ## Documentation
 
 - [Lab guide](./docs/lab-guide.md) — full walkthrough with expected plans
-- [Published lab (with screenshots)](https://ranilf2005.github.io/dcloud_automation/lab2-terraform/)
 - [CiscoDevNet/fmc provider documentation](https://registry.terraform.io/providers/CiscoDevNet/fmc/latest/docs)
 - [References](./docs/REFERENCES.md) — including how to check the resources your provider version supports
 - [Security](./SECURITY.md)
@@ -161,7 +160,7 @@ LICENSE, NOTICE, SECURITY.md
 ## Related Sandbox
 
 - [Cisco DevNet Sandbox](https://developer.cisco.com/site/sandbox/) — search for "Secure Firewall" / "FMC".
-- The lab itself runs in **Cisco dCloud** ("Secure Firewall Automation").
+- [Cisco Modeling Labs](https://developer.cisco.com/modeling-labs/) — build your own FMC/FTD lab.
 - Companion repos: [Python](https://github.com/ranilf2005/cisco-firewall-automation-with-python) (Part 1) and [Ansible](https://github.com/ranilf2005/cisco-firewall-ansible-automation-with-FMC) (Part 3).
 
 ## Links to DevNet Learning Labs
@@ -203,4 +202,4 @@ Third-party tools are invoked, not redistributed: Terraform CLI (BUSL-1.1) or Op
 
 This is an independent community project. It is **not** an official Cisco product, is **not** supported by Cisco TAC, and comes with no Cisco warranty. It is intended for lab, demo and enablement use. Review [SECURITY.md](./SECURITY.md) before running it against any FMC.
 
-Cisco, Cisco Secure Firewall, Firewall Management Center, Firepower Threat Defense and Cisco dCloud are trademarks or registered trademarks of Cisco Systems, Inc.
+Cisco, Cisco Secure Firewall, Firewall Management Center, Firepower Threat Defense and Cisco Modeling Labs are trademarks or registered trademarks of Cisco Systems, Inc.
