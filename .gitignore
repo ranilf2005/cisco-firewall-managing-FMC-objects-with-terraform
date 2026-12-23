@@ -1,0 +1,23 @@
+# Terraform state and plans: contain object IDs and can contain secrets
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Your variables (contain the FMC password)
+terraform.tfvars
+*.auto.tfvars
+!terraform.tfvars.example
+
+# Provider plugins (re-downloaded by terraform init)
+.terraform/
+
+# Keep .terraform.lock.hcl committed: it pins the provider version
+
+# Editors / OS
+.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
