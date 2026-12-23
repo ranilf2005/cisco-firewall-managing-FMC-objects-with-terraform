@@ -201,6 +201,16 @@ Every object from this lab (4 original + extra servers) is removed. Terraform de
 
 ---
 
+## Check what your provider supports
+
+Resource names and attributes depend on the provider version. The original starter kit shipped only a placeholder `main.tf` for this reason. This repo uses the `CiscoDevNet/fmc` v2 resources (`fmc_host`, `fmc_network`, `fmc_port`, `fmc_network_group`); to confirm them for your installed provider:
+
+```bash
+terraform providers schema -json | jq '.provider_schemas[].resource_schemas | keys'
+```
+
+---
+
 ## Useful extra commands
 
 | Command | What it does |

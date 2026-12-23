@@ -2,11 +2,11 @@
 
 [![CI](https://github.com/ranilf2005/cisco-firewall-managing-FMC-objects-with-terraform/actions/workflows/ci.yml/badge.svg)](https://github.com/ranilf2005/cisco-firewall-managing-FMC-objects-with-terraform/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
-[![Terraform](https://img.shields.io/badge/Terraform-1.5%2B-7B42BC?logo=terraform&logoColor=white)](https://developer.hashicorp.com/terraform)
+[![Terraform](https://img.shields.io/badge/Terraform-1.6%2B-7B42BC?logo=terraform&logoColor=white)](https://developer.hashicorp.com/terraform)
 [![CiscoDevNet/fmc](https://img.shields.io/badge/provider-CiscoDevNet%2Ffmc%20v2-049fd9?logo=cisco)](https://registry.terraform.io/providers/CiscoDevNet/fmc/latest)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
 
-Terraform configuration that manages **Cisco Secure Firewall Management Center (FMC)** objects with the official **`CiscoDevNet/fmc`** provider. You describe the objects for a simple web application, then create, update, detect drift, scale out with `for_each` and destroy them. This is the code for **Lab 2 · Part 2** of the [Secure Firewall Automation dCloud lab](https://ranilf2005.github.io/dcloud_automation/lab2-terraform/).
+Terraform configuration that manages **Cisco Secure Firewall Management Center (FMC)** objects with the official **`CiscoDevNet/fmc`** provider. You describe the objects for a simple web application, then create, update, detect drift, scale out with `for_each` and destroy them. This is the code for **Lab 2 · Part 2** of the [Secure Firewall Automation dCloud lab](https://ranilf2005.github.io/dcloud_automation/lab2-terraform/); it matches the `terraform/` folder of the dCloud starter kit (`~/secure-firewall-automation-starter/terraform`).
 
 > [!WARNING]
 > **Lab and learning use only.** Run this against a lab FMC. Review every `terraform plan` before you apply, and follow your change-control process.
@@ -19,7 +19,7 @@ flowchart LR
   fmc -. "refresh: read current values" .-> tf
 ```
 
-**Status:** `1.0.0` · Beta · for labs, demos and workshops — not production. Built for FMC 7.6 in the Cisco dCloud lab with provider `CiscoDevNet/fmc` v2.8.
+**Status:** `1.1.0` · Beta · for labs, demos and workshops — not production. Built for FMC 7.6 in the Cisco dCloud lab with provider `CiscoDevNet/fmc` v2.8.
 
 ## Use Case
 
@@ -58,7 +58,7 @@ flowchart LR
 |---|---|
 | Cisco Secure Firewall Management Center | 7.x with REST API enabled (dCloud lab: FMC 7.6) |
 | FMC API user | Dedicated account with rights to create and delete objects |
-| Terraform | 1.5 or later (or OpenTofu) |
+| Terraform | 1.6 or later (or OpenTofu) |
 | Network access | HTTPS to FMC; HTTPS to the Terraform Registry for `terraform init` |
 
 ### 1. Clone the repository
@@ -113,6 +113,8 @@ terraform plan
 | Scale | uncomment `web_servers` → `terraform apply` | 2 hosts added, group updated |
 | Clean up | `terraform destroy` | Removes everything Terraform created, nothing else |
 
+**Rollback:** `terraform destroy` removes exactly what Terraform created. To remove one object, delete its block (or entry in `web_servers`) and `terraform apply`.
+
 Useful extras: `terraform state list`, `terraform output`, `terraform fmt`, and `terraform plan -out=tfplan` followed by `terraform apply tfplan` to apply exactly what you reviewed.
 
 These objects are not used by any access rule, so no deployment to the FTD is needed.
@@ -134,6 +136,7 @@ tflint --init && tflint
 LICENSES/                 License texts (REUSE/SPDX)
 docs/
   lab-guide.md            Step-by-step lab (dCloud)
+  REFERENCES.md           Cisco and provider documentation
   images/                 Screenshots for the guide
 terraform/
   versions.tf             Terraform + provider versions
@@ -152,6 +155,7 @@ LICENSE, NOTICE, SECURITY.md
 - [Lab guide](./docs/lab-guide.md) — full walkthrough with expected plans
 - [Published lab (with screenshots)](https://ranilf2005.github.io/dcloud_automation/lab2-terraform/)
 - [CiscoDevNet/fmc provider documentation](https://registry.terraform.io/providers/CiscoDevNet/fmc/latest/docs)
+- [References](./docs/REFERENCES.md) — including how to check the resources your provider version supports
 - [Security](./SECURITY.md)
 
 ## Related Sandbox
